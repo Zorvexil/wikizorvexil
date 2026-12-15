@@ -1,0 +1,87 @@
+
+---
+import '../../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection(
+  'articles',
+  ({ data }) => !data.draft
+);
+
+const categories = [...new Set(
+  articles.map((article) => article.data.category)
+)].sort();
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Categories — WikiZorvexil</title>
+  </head>
+
+  <body>
+    <header>
+      <a href={import.meta.env.BASE_URL}>WIKIZORVEXIL</a>
+      <nav>
+        <a href={import.meta.env.BASE_URL}>Home</a>
+        <a href={`${import.meta.env.BASE_URL}articles/`}>Articles</a>
+        <a href={`${import.meta.env.BASE_URL}categories/`}>Categories</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">KNOWLEDGE INDEX</p>
+      <h1>Categories.</h1>
+      <p>Explore knowledge by subject and discipline.</p>
+
+      <section class="categories">
+        {categories.map((category) => {
+          const count = articles.filter(
+            (article) => article.data.category === category
+          ).length;
+
+          return (
+            <a
+              class="category"
+              href={`${import.meta.env.BASE_URL}categories/${encodeURIComponent(category.toLowerCase())}/`}
+            >
+              <span>{category}</span>
+              <span>{count.toString().padStart(2, '0')} ARTICLES →</span>
+            </a>
+          );
+        })}
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 WIKIZORVEXIL</span>
+      <span>BY ZORVEXIL · MOROCCO</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .categories {
+    margin-top: 55px;
+  }
+
+  .category {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    border-top: 1px solid #eee;
+    font-size: 19px;
+  }
+
+  .category span:last-child {
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+
+  .category:hover {
+    color: #888;
+  }
+</style>

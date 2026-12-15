@@ -1,0 +1,127 @@
+
+---
+import '../styles/global.css';
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="About WikiZorvexil, an independent knowledge archive." />
+    <title>About — WikiZorvexil</title>
+  </head>
+
+  <body>
+    <header>
+      <a href={import.meta.env.BASE_URL}>WIKIZORVEXIL</a>
+      <nav>
+        <a href={import.meta.env.BASE_URL}>Home</a>
+        <a href={`${import.meta.env.BASE_URL}articles/`}>Articles</a>
+        <a href={`${import.meta.env.BASE_URL}categories/`}>Categories</a>
+        <a href={`${import.meta.env.BASE_URL}about/`}>About</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">THE KNOWLEDGE ARCHIVE</p>
+
+      <h1>About.</h1>
+
+      <section class="intro">
+        <p>
+          WikiZorvexil is an independent knowledge archive
+          dedicated to research, ideas, and the exploration
+          of different fields of knowledge.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="eyebrow">01 — OUR PURPOSE</p>
+        <h2>Knowledge without boundaries.</h2>
+        <p>
+          Our purpose is to explore ideas, document knowledge,
+          and make complex subjects easier to understand.
+          We believe that curiosity and critical thinking
+          are essential to intellectual growth.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="eyebrow">02 — EDITORIAL PRINCIPLES</p>
+        <h2>Clarity. Curiosity. Independence.</h2>
+        <p>
+          Every article should aim for clarity, intellectual
+          honesty, and thoughtful research. Different
+          perspectives deserve examination, and ideas should
+          be evaluated through evidence and reasoning.
+        </p>
+      </section>
+
+      <section class="content-section">
+        <p class="eyebrow">03 — THE AUTHOR</p>
+        <h2>Zorvexil.</h2>
+        <p>
+          WikiZorvexil is an independent personal project
+          created by Zorvexil, focused on knowledge,
+          technology, philosophy, and ideas.
+        </p>
+      </section>
+
+      <div class="closing">
+        <p>THINK INDEPENDENTLY. EXPLORE ENDLESSLY.</p>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2026 WIKIZORVEXIL</span>
+      <span>BY ZORVEXIL · MOROCCO</span>
+    </footer>
+  </body>
+</html>
+
+<style>
+  main {
+    max-width: 850px;
+  }
+
+  .intro {
+    margin: 65px 0 100px;
+    max-width: 720px;
+  }
+
+  .intro p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.45;
+    color: #333;
+  }
+
+  .content-section {
+    padding: 35px 0 55px;
+    border-top: 1px solid #eaeaea;
+  }
+
+  .content-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin: 20px 0;
+  }
+
+  .content-section > p:last-child {
+    max-width: 650px;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .closing {
+    margin: 65px 0 20px;
+    padding: 25px 0;
+    border-top: 1px solid #eaeaea;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+  }
+</style>

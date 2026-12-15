@@ -1,0 +1,771 @@
+
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection(
+  'articles',
+  ({ data }) => !data.draft
+);
+
+const sortedArticles = [...articles].sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const featuredArticle = sortedArticles[0];
+const latestArticles = sortedArticles.slice(0, 3);
+
+const categories = [...new Set(
+  articles.map((article) => article.data.category)
+)].sort();
+
+const base = import.meta.env.BASE_URL;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="WikiZorvexil — An independent archive of knowledge, research, history, science and ideas." />
+    <meta name="theme-color" content="#f8f8f6" />
+    <title>WikiZorvexil — Beyond the Obvious</title>
+  </head>
+
+  <body class="home-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+      <a class="logo" href={base}>WIKIZORVEXIL<span>.</span></a>
+
+      <nav>
+        <a class="active" href={base}>Home</a>
+        <a href={`${base}articles/`}>Articles</a>
+        <a href={`${base}categories/`}>Categories</a>
+        <a href={`${base}about/`}>About</a>
+      </nav>
+
+      <span class="header-index">INDEPENDENT ARCHIVE / 001</span>
+    </header>
+
+    <main>
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-top">
+          <span>PERSONAL KNOWLEDGE ARCHIVE</span>
+          <span>EST. 2026 — MOROCCO</span>
+        </div>
+
+        <div class="hero-content">
+          <p class="hero-label">A SPACE FOR INDEPENDENT THOUGHT</p>
+
+          <h1>
+            Beyond<br />
+            the <span>obvious.</span>
+          </h1>
+
+          <div class="hero-bottom">
+            <p>
+              An independent space dedicated to knowledge,
+              research, history, science, philosophy and ideas.
+              Exploring the world through curiosity and critical thinking.
+            </p>
+
+            <a class="explore-link" href={`${base}articles/`}>
+              EXPLORE THE ARCHIVE
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-index">
+          <span>WZ — 2026</span>
+          <span>THINK / QUESTION / DISCOVER</span>
+        </div>
+      </section>
+
+      <!-- INTRODUCTION -->
+      <section class="introduction">
+        <div class="section-label">
+          <span>01 / INTRODUCTION</span>
+          <span>ABOUT THE ARCHIVE</span>
+        </div>
+
+        <div class="intro-content">
+          <h2>
+            Knowledge is not<br />
+            a destination. <span>It is a journey.</span>
+          </h2>
+
+          <div class="intro-description">
+            <p>
+              WikiZorvexil is an independent knowledge archive
+              created to explore ideas, document information,
+              and make knowledge accessible.
+            </p>
+
+            <a href={`${base}about/`}>DISCOVER OUR PURPOSE ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED ARTICLE -->
+      {featuredArticle && (
+        <section class="featured">
+          <div class="section-label">
+            <span>02 / SELECTED READING</span>
+            <span>FEATURED ARTICLE</span>
+          </div>
+
+          <a
+            class="featured-card"
+            href={`${base}articles/${featuredArticle.id}/`}
+          >
+            <div class="featured-number">01</div>
+
+            <div class="featured-content">
+              <span class="featured-category">
+                {featuredArticle.data.category.toUpperCase()}
+              </span>
+
+              <h2>{featuredArticle.data.title}</h2>
+
+              <p>{featuredArticle.data.description}</p>
+
+              <span class="read-link">READ ARTICLE ↗</span>
+            </div>
+
+            <div class="featured-arrow">↗</div>
+          </a>
+        </section>
+      )}
+
+      <!-- CATEGORIES -->
+      <section class="categories-section">
+        <div class="section-label">
+          <span>03 / EXPLORE</span>
+          <span>FIELDS OF KNOWLEDGE</span>
+        </div>
+
+        <div class="categories-heading">
+          <h2>Explore<br />by subject.</h2>
+          <p>
+            Different disciplines. Different perspectives.
+            One place to explore them.
+          </p>
+        </div>
+
+        <div class="category-grid">
+          {categories.map((category, index) => {
+            const count = articles.filter(
+              (article) => article.data.category === category
+            ).length;
+
+            return (
+              <a
+                class="category-card"
+                href={`${base}categories/${encodeURIComponent(category.toLowerCase())}/`}
+              >
+                <span class="category-number">
+                  {(index + 1).toString().padStart(2, '0')}
+                </span>
+
+                <span class="category-name">{category}</span>
+
+                <span class="category-count">
+                  {count.toString().padStart(2, '0')} ARTICLES
+                </span>
+
+                <span class="category-arrow">↗</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <a class="all-categories" href={`${base}categories/`}>
+          VIEW ALL CATEGORIES →
+        </a>
+      </section>
+
+      <!-- LATEST ARTICLES -->
+      <section class="latest">
+        <div class="section-label">
+          <span>04 / LATEST ENTRIES</span>
+          <span>RECENTLY PUBLISHED</span>
+        </div>
+
+        <div class="latest-heading">
+          <h2>From the archive.</h2>
+          <a href={`${base}articles/`}>ALL ARTICLES ↗</a>
+        </div>
+
+        <div class="latest-list">
+          {latestArticles.map((article, index) => (
+            <a
+              class="latest-item"
+              href={`${base}articles/${article.id}/`}
+            >
+              <span class="latest-number">
+                {(index + 1).toString().padStart(2, '0')}
+              </span>
+
+              <div class="latest-info">
+                <span class="latest-category">
+                  {article.data.category.toUpperCase()}
+                </span>
+                <h3>{article.data.title}</h3>
+                <p>{article.data.description}</p>
+              </div>
+
+              <span class="latest-date">
+                {article.data.publishDate.toLocaleDateString('en-US', {
+                  month: 'short',
+                  year: 'numeric',
+                })}
+              </span>
+
+              <span class="latest-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- MANIFESTO -->
+      <section class="manifesto">
+        <p class="eyebrow">THE WIKIZORVEXIL MANIFESTO</p>
+
+        <h2>
+          Question everything.<br />
+          Understand deeply.<br />
+          <span>Think independently.</span>
+        </h2>
+
+        <div class="manifesto-bottom">
+          <span>KNOWLEDGE HAS NO BOUNDARIES.</span>
+          <span>WZ / 2026</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="home-footer">
+      <div class="footer-main">
+        <a class="footer-logo" href={base}>WIKIZORVEXIL.</a>
+        <p>AN INDEPENDENT KNOWLEDGE ARCHIVE.</p>
+      </div>
+
+      <div class="footer-links">
+        <a href={`${base}articles/`}>Articles</a>
+        <a href={`${base}categories/`}>Categories</a>
+        <a href={`${base}about/`}>About</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 WIKIZORVEXIL</span>
+        <span>BY ZORVEXIL · MOROCCO</span>
+        <span>BEYOND THE OBVIOUS.</span>
+      </div>
+    </footer>
+
+  </body>
+</html>
+
+<style>
+  .home-page {
+    background: #f8f8f6;
+    color: #171717;
+  }
+
+  .site-header {
+    min-height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e7e7e3;
+  }
+
+  .logo {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+  }
+
+  .logo span {
+    color: #888;
+  }
+
+  .site-header nav {
+    display: flex;
+    gap: 30px;
+  }
+
+  .site-header nav a {
+    font-size: 12px;
+    color: #777;
+    transition: color .2s;
+  }
+
+  .site-header nav a:hover,
+  .site-header nav a.active {
+    color: #111;
+  }
+
+  .header-index {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+
+  .hero {
+    padding: 35px 7% 25px;
+    min-height: 620px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: 1px solid #e7e7e3;
+  }
+
+  .hero-top,
+  .hero-index {
+    display: flex;
+    justify-content: space-between;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .hero-content {
+    padding: 65px 0;
+  }
+
+  .hero-label,
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #888;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(75px, 13vw, 165px);
+    font-weight: 500;
+    line-height: .91;
+    letter-spacing: -7px;
+    margin: 35px 0 40px;
+  }
+
+  .hero h1 span {
+    font-style: italic;
+    color: #888;
+  }
+
+  .hero-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 30px;
+  }
+
+  .hero-bottom p {
+    max-width: 390px;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .explore-link {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+
+  .explore-link span {
+    font-size: 17px;
+  }
+
+  .section-label {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .introduction,
+  .featured,
+  .categories-section,
+  .latest {
+    padding: 100px 7%;
+  }
+
+  .intro-content {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    padding-top: 55px;
+  }
+
+  .intro-content h2,
+  .categories-heading h2,
+  .latest-heading h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(38px, 5vw, 65px);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .intro-content h2 span {
+    color: #999;
+    font-style: italic;
+  }
+
+  .intro-description {
+    align-self: end;
+  }
+
+  .intro-description p,
+  .categories-heading p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .intro-description a {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 9px;
+  }
+
+  .featured {
+    background: #f0f0ed;
+  }
+
+  .featured-card {
+    display: grid;
+    grid-template-columns: 80px 1fr 40px;
+    gap: 25px;
+    padding: 55px 0 25px;
+  }
+
+  .featured-number {
+    color: #aaa;
+    font-size: 12px;
+  }
+
+  .featured-category,
+  .latest-category {
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .featured-content h2 {
+    max-width: 700px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 500;
+    line-height: 1.2;
+    margin: 20px 0;
+  }
+
+  .featured-content p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .read-link {
+    display: inline-block;
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 9px;
+  }
+
+  .featured-arrow {
+    font-size: 22px;
+  }
+
+  .categories-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 45px 0;
+    gap: 30px;
+  }
+
+  .categories-heading p {
+    max-width: 300px;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid #ddd;
+    border-left: 1px solid #ddd;
+  }
+
+  .category-card {
+    min-height: 180px;
+    padding: 25px;
+    border-right: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: background .2s;
+  }
+
+  .category-card:hover {
+    background: #efefec;
+  }
+
+  .category-number,
+  .category-count {
+    font-size: 9px;
+    color: #999;
+    letter-spacing: 1px;
+  }
+
+  .category-name {
+    margin-top: auto;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+  }
+
+  .category-count {
+    margin-top: 12px;
+  }
+
+  .category-arrow {
+    position: absolute;
+    top: 22px;
+    right: 25px;
+    font-size: 17px;
+  }
+
+  .all-categories {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+  }
+
+  .latest {
+    background: #f0f0ed;
+  }
+
+  .latest-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding: 45px 0;
+    gap: 20px;
+  }
+
+  .latest-heading a {
+    font-size: 10px;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+  }
+
+  .latest-item {
+    display: grid;
+    grid-template-columns: 45px 1fr 100px 25px;
+    align-items: center;
+    gap: 20px;
+    padding: 25px 0;
+    border-top: 1px solid #ddd;
+  }
+
+  .latest-number,
+  .latest-date {
+    color: #999;
+    font-size: 10px;
+  }
+
+  .latest-info h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin: 9px 0;
+  }
+
+  .latest-info p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .latest-arrow {
+    font-size: 18px;
+  }
+
+  .latest-item:hover .latest-arrow {
+    transform: translate(3px, -3px);
+  }
+
+  .manifesto {
+    padding: 120px 7%;
+    text-align: center;
+  }
+
+  .manifesto h2 {
+    margin: 45px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 6vw, 75px);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .manifesto h2 span {
+    color: #999;
+    font-style: italic;
+  }
+
+  .manifesto-bottom {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ddd;
+    padding-top: 20px;
+    color: #999;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .home-footer {
+    padding: 55px 7% 25px;
+    background: #171717;
+    color: #f5f5f2;
+  }
+
+  .footer-logo {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .footer-main p {
+    color: #888;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-top: 12px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 25px;
+    margin: 45px 0;
+  }
+
+  .footer-links a {
+    color: #aaa;
+    font-size: 11px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-top: 1px solid #383838;
+    padding-top: 22px;
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 750px) {
+    .site-header {
+      padding: 20px 5%;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .site-header nav {
+      gap: 15px;
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .header-index {
+      font-size: 8px;
+    }
+
+    .hero {
+      padding: 30px 5%;
+      min-height: 540px;
+    }
+
+    .hero h1 {
+      font-size: clamp(65px, 15vw, 105px);
+      letter-spacing: -4px;
+    }
+
+    .hero-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .introduction,
+    .featured,
+    .categories-section,
+    .latest {
+      padding: 70px 5%;
+    }
+
+    .intro-content {
+      grid-template-columns: 1fr;
+      gap: 25px;
+    }
+
+    .featured-card {
+      grid-template-columns: 30px 1fr 20px;
+      gap: 12px;
+    }
+
+    .categories-heading,
+    .latest-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .latest-item {
+      grid-template-columns: 25px 1fr 20px;
+      gap: 12px;
+    }
+
+    .latest-date {
+      display: none;
+    }
+
+    .latest-info h3 {
+      font-size: 21px;
+    }
+
+    .manifesto {
+      padding: 85px 5%;
+    }
+
+    .footer-bottom {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+</style>
+

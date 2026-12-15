@@ -1,0 +1,184 @@
+
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const sortedArticles = articles.sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content="Explore the WikiZorvexil knowledge archive." />
+    <title>Articles — WikiZorvexil</title>
+  </head>
+
+  <body>
+    <header>
+      <a href={import.meta.env.BASE_URL}>WIKIZORVEXIL</a>
+      <nav>
+        <a href={import.meta.env.BASE_URL}>Home</a>
+        <a href={`${import.meta.env.BASE_URL}articles/`}>Articles</a>
+        <a href={`${import.meta.env.BASE_URL}categories/`}>Categories</a>
+        <a href={`${import.meta.env.BASE_URL}about/`}>About</a>
+      </nav>
+    </header>
+
+    <main>
+      <p class="eyebrow">THE KNOWLEDGE ARCHIVE</p>
+      <h1>Articles.</h1>
+      <p>Research, ideas and independent thought.</p>
+
+      <div class="search-container">
+        <input
+          type="search"
+          id="article-search"
+          placeholder="Search articles..."
+          aria-label="Search articles"
+        />
+        <span id="result-count">
+          {sortedArticles.length} ARTICLES
+        </span>
+      </div>
+
+      <section class="article-list" id="article-list">
+        {sortedArticles.map((article) => (
+          <article
+            class="article-item"
+            data-search={`${article.data.title} ${article.data.description} ${article.data.category} ${article.data.author}`}
+          >
+            <p class="eyebrow">{article.data.category}</p>
+            <h2>
+              <a href={`${import.meta.env.BASE_URL}articles/${article.id}/`}>
+                {article.data.title}
+              </a>
+            </h2>
+            <p>{article.data.description}</p>
+            <small>
+              {article.data.publishDate.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+              })}
+              · {article.data.author}
+            </small>
+          </article>
+        ))}
+      </section>
+
+      <p id="no-results" hidden>
+        No articles found. Try another search.
+      </p>
+    </main>
+
+    <footer>
+      <span>© 2026 WIKIZORVEXIL</span>
+      <span>BY ZORVEXIL · MOROCCO</span>
+    </footer>
+  </body>
+</html>
+
+<script>
+  const searchInput = document.querySelector<HTMLInputElement>('#article-search');
+  const articleItems = document.querySelectorAll<HTMLElement>('.article-item');
+  const resultCount = document.querySelector<HTMLElement>('#result-count');
+  const noResults = document.querySelector<HTMLElement>('#no-results');
+
+  searchInput?.addEventListener('input', () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    articleItems.forEach((article) => {
+      const content = (article.dataset.search || '').toLowerCase();
+      const matches = content.includes(query);
+
+      article.hidden = !matches;
+
+      if (matches) visibleCount++;
+    });
+
+    if (resultCount) {
+      resultCount.textContent = `${visibleCount} ARTICLES`;
+    }
+
+    if (noResults) {
+      noResults.hidden = visibleCount !== 0;
+    }
+  });
+</script>
+
+<style>
+  .search-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 50px 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .search-container input {
+    width: 100%;
+    max-width: 500px;
+    padding: 12px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+    font-size: 15px;
+  }
+
+  .search-container input:focus {
+    border-bottom: 1px solid #111;
+  }
+
+  #result-count {
+    flex-shrink: 0;
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .article-item {
+    padding: 35px 0;
+    border-top: 1px solid #eee;
+  }
+
+  .article-item h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+  }
+
+  .article-item h2 a:hover {
+    color: #777;
+  }
+
+  .article-item > p:not(.eyebrow) {
+    color: #777;
+    line-height: 1.7;
+  }
+
+  .article-item small {
+    color: #999;
+    font-size: 11px;
+  }
+
+  #no-results {
+    padding: 35px 0;
+    color: #888;
+  }
+
+  @media (max-width: 600px) {
+    .search-container {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 5px;
+    }
+  }
+</style>
