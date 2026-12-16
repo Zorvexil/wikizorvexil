@@ -1,24 +1,22 @@
+
 ---
-title: The Art of Critical Thinking
-description: Understanding how to question ideas and evaluate information.
-category: Philosophy
+title: "The Art of Critical Thinking"
+description: "Understanding how to question ideas and evaluate information."
+category: "Philosophy"
 publishDate: 2026-12-15
-author: Zorvexil
+author: "Zorvexil"
 draft: false
 ---
 
-\# The Art of Critical Thinking
+# The Art of Critical Thinking
 
-Critical thinking is an essential
+Critical thinking is an essential skill for understanding the world.
 
-skill for understanding the world.
+## Introduction
 
-\## Introduction
+It allows us to question assumptions, evaluate evidence, and develop ideas.
 
-It allows us to question assumptions,
-
-evaluate evidence, and develop ideas.
-
-\## Conclusion
+## Conclusion
 
 Independent thought begins with curiosity.
+
