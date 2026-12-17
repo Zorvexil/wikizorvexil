@@ -4,7 +4,7 @@ description: An exploration of Europe's growing investment in Linux and open-sou
 category: Technology
 publishDate: 2026-12-17
 author: Zorvexil
-draft: true
+draft: false
 ---
 
 # Europe's Growing Investment in Linux: The Shift Away from Windows
