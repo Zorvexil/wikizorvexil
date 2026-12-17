@@ -34,7 +34,15 @@ collections:
 
       - name: category
         label: Category
-        widget: string
+        widget: select
+        options:
+          - Philosophy
+          - History
+          - Economics
+          - Technology
+          - Science
+          - Politics
+          - Cybersecurity
 
       - name: publishDate
         label: Publication Date
