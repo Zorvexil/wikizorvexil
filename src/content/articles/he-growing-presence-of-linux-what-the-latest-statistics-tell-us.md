@@ -1,10 +1,10 @@
 ---
-title: 'he Growing Presence of Linux: What the Latest Statistics Tell Us'
+title: 'The Growing Presence of Linux: What the Latest Statistics Tell Us'
 description: An analysis of recent desktop and gaming statistics and what they reveal about Linux adoption.
 category: Technology
 publishDate: 2026-12-17
 author: Zorvexil
-draft: true
+draft: false
 ---
 
 # The Growing Presence of Linux: What the Latest Statistics Tell Us
