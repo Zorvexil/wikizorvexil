@@ -1,24 +1,31 @@
 
 ---
-import '../../styles/global.css';
+import SiteLayout from '../../layouts/SiteLayout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
+  const categoryList = [
+    'Philosophy',
+    'History',
+    'Economics',
+    'Technology',
+    'Science',
+    'Politics',
+    'Cybersecurity',
+  ];
+
   const articles = await getCollection(
     'articles',
     ({ data }) => !data.draft
   );
 
-  const categories = [...new Set(
-    articles.map((article) => article.data.category)
-  )];
-
-  return categories.map((category) => ({
+  return categoryList.map((category) => ({
     params: { category: category.toLowerCase() },
     props: {
       category,
       articles: articles.filter(
-        (article) => article.data.category === category
+        (article) =>
+          article.data.category.toLowerCase() === category.toLowerCase()
       ),
     },
   }));
@@ -27,65 +34,109 @@ export async function getStaticPaths() {
 const { category, articles } = Astro.props;
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>{category} — WikiZorvexil</title>
-  </head>
+<SiteLayout
+  title={`${category} — WikiZorvexil`}
+  description={`Explore articles about ${category}.`}
+  active="categories"
+>
+  <main>
+    <p class="eyebrow">KNOWLEDGE INDEX / {category.toUpperCase()}</p>
 
-  <body>
-    <header>
-      <a href={import.meta.env.BASE_URL}>WIKIZORVEXIL</a>
-      <nav>
-        <a href={import.meta.env.BASE_URL}>Home</a>
-        <a href={`${import.meta.env.BASE_URL}articles/`}>Articles</a>
-        <a href={`${import.meta.env.BASE_URL}categories/`}>Categories</a>
-      </nav>
-    </header>
+    <h1>{category}.</h1>
 
-    <main>
-      <p class="eyebrow">KNOWLEDGE INDEX / {category.toUpperCase()}</p>
-      <h1>{category}.</h1>
-      <p>{articles.length} articles in this category.</p>
+    <p class="article-count">
+      {articles.length} articles in this category.
+    </p>
 
-      {articles.map((article) => (
+    {articles.length > 0 ? (
+      articles.map((article) => (
         <article class="article-item">
           <h2>
             <a href={`${import.meta.env.BASE_URL}articles/${article.id}/`}>
               {article.data.title}
             </a>
           </h2>
+
           <p>{article.data.description}</p>
         </article>
-      ))}
+      ))
+    ) : (
+      <p class="empty-state">
+        New articles in this category are coming soon.
+      </p>
+    )}
 
-      <a href={`${import.meta.env.BASE_URL}categories/`}>
-        ← All categories
-      </a>
-    </main>
-
-    <footer>
-      <span>© 2026 WIKIZORVEXIL</span>
-      <span>BY ZORVEXIL · MOROCCO</span>
-    </footer>
-  </body>
-</html>
+    <a class="back-link" href={`${import.meta.env.BASE_URL}categories/`}>
+      ← All categories
+    </a>
+  </main>
+</SiteLayout>
 
 <style>
+  main {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 70px 24px 100px;
+  }
+
+  .eyebrow {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 25px 0 15px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(48px, 9vw, 90px);
+    font-weight: 500;
+    letter-spacing: -2px;
+  }
+
+  .article-count {
+    margin-bottom: 55px;
+    color: #888;
+    font-size: 14px;
+  }
+
   .article-item {
-    padding: 25px 0;
-    border-top: 1px solid #eee;
+    padding: 28px 0;
+    border-top: 1px solid #ddd;
   }
 
   .article-item h2 {
-    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', Georgia, serif;
     font-size: 27px;
     font-weight: 500;
   }
 
-  .article-item p {
+  .article-item h2 a {
+    color: #171717;
+    text-decoration: none;
+  }
+
+  .article-item h2 a:hover {
+    color: #a18a68;
+  }
+
+  .article-item p,
+  .empty-state {
     color: #777;
-    line-height: 1.7;
+    line-height: 1.8;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 45px;
+    color: #777;
+    font-size: 13px;
+    text-decoration: none;
+  }
+
+  .back-link:hover {
+    color: #171717;
   }
 </style>
+
