@@ -4,7 +4,7 @@ description: A comprehensive historical analysis of World War II, exploring the 
 category: History
 publishDate: 2026-12-17
 author: Zorvexil
-draft: true
+draft: false
 ---
 
 # World War II: The Conflict That Reshaped the Modern World
